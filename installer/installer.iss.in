@@ -4,6 +4,7 @@
 #define MyAppName "Waveform"
 #define MyAppVersion "@WAVEFORM_VERSION@"
 #define MyAppURL "https://github.com/phandasm/waveform"
+#define LegacyObsDir "{reg:HKLM\Software\OBS Studio,|{commonpf64}\obs-studio}"
 
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
@@ -15,7 +16,8 @@ AppVersion={#MyAppVersion}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
-DefaultDirName={reg:HKLM\Software\OBS Studio,|{commonpf64}\obs-studio}
+DefaultDirName={commonappdata}\obs-studio\plugins\waveform
+UsePreviousAppDir=no
 AppendDefaultDirName=no
 DirExistsWarning=no
 DefaultGroupName={#MyAppName}
@@ -36,23 +38,10 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: create_uninstaller; Description: "Create Uninstaller"
 
 [Files]
-Source: "{#SourcePath}\bin\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#SourcePath}\bin\waveform\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
-[Code]
-function NextButtonClick(CurPageID: Integer): Boolean;
-begin
-  Result := False;
-  if (CurPageID = wpSelectDir) then begin
-    if DirExists(ExpandConstant('{app}\obs-plugins\64bit')) then
-      Result := True;
-    if DirExists(ExpandConstant('{app}\obs-plugins\32bit')) then
-      Result := True;
-    if not Result then
-      MsgBox('Could not locate obs-plugins folders. Please select the OBS root install directory.', mbError, MB_OK);
-  end
-  else
-  begin
-    Result := True;
-  end;
-end; 
-
+[InstallDelete]
+Type: files; Name: "{#LegacyObsDir}\obs-plugins\64bit\waveform.dll"
+Type: files; Name: "{#LegacyObsDir}\obs-plugins\64bit\waveform.pdb"
+Type: filesandordirs; Name: "{#LegacyObsDir}\data\obs-plugins\waveform"
+Type: filesandordirs; Name: "{app}\bin"
