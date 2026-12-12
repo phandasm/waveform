@@ -52,6 +52,10 @@ jobs:
           cmake --build ${{github.workspace}}/build --config Release
           cmake --install ${{github.workspace}}/build --config Release
       
+      - name: 'Check install layout'
+        run: |
+          foreach ($f in "waveform/waveform.dll", "waveform/data/gradient.effect") { if (!(Test-Path "${{github.workspace}}/installer/bin/$f")) { Write-Error "missing $f"; exit 1 } }
+      
       - name: 'Package'
         if: success() && ((github.ref_type == 'tag') || (github.event_name == 'workflow_dispatch')) && github.event_name != 'pull_request'
         run: |
@@ -186,6 +190,9 @@ jobs:
         run: |
           cmake --build ${{github.workspace}}/build
           cmake --install ${{github.workspace}}/build
+      
+      - name: 'Check install layout'
+        run: ls ${{github.workspace}}/bin/lib*/obs-modules/plugins/waveform.so ${{github.workspace}}/bin/share/obs/obs-modules/plugins/waveform/gradient.effect
       
       - name: 'Package'
         if: success() && ((github.ref_type == 'tag') || (github.event_name == 'workflow_dispatch')) && github.event_name != 'pull_request'
