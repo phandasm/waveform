@@ -11,17 +11,19 @@
 
 ## Installation
 ### Windows
-Either  
-- Use the installer and select your OBS folder.  
-or  
-- Extract Waveform\_v#.#.#\_Windows\_x86\_64.zip to the *root* of your OBS folder (e.g. `C:\Program Files\obs-studio`).
+#### OBS 33 or newer
+- Run Waveform\_v#.#.#\_Windows\_x86\_64\_setup.exe, or
+- Extract Waveform\_v#.#.#\_Windows\_x86\_64.zip to `C:\ProgramData\obs-studio\plugins`.
+
+#### Older OBS
+- Use [Waveform 1.9.1](https://github.com/phandasm/waveform/releases/tag/v1.9.1), which installs to the legacy `C:\Program Files\obs-studio` location.
 
 ### Linux (Ubuntu 24.04, Flatpak)
 <details>
 <summary>Click for instructions</summary>
 
 #### Prebuilt Binaries
-- Download Waveform\_v#.#.#\_Ubuntu\_x86\_64.deb and install it using your distro's package manager.  
+- Download Waveform\_v#.#.#\_Ubuntu\_x86\_64.deb and install it using your distro's package manager (requires OBS 33 or newer).  
 
 #### Flatpak
 - `flatpak install flathub com.obsproject.Studio.Plugin.waveform`  

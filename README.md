@@ -30,24 +30,27 @@ Or if you already cloned without them: `git submodule update --init --recursive`
 ## Windows
 Waveform's only external dependency is libobs.  
 You'll need to build obs-studio separately and point [CMake](https://cmake.org/) to it when building Waveform.  
-From the CLI interface, the latter can be accomplished via `-DCMAKE_PREFIX_PATH="path/to/obs-studio/build_x64/libobs"`.
+Requires OBS 33 or newer.
 
-You may also need to point to the w32-pthreads library as well, which is under `"path/to/obs-studio/build_x64/deps/w32-pthreads"`.
+```powershell
+# clone repo
+git clone --recurse-submodules https://github.com/phandasm/waveform.git
 
-#### Create build directory
-`mkdir build
-&& cd build`
+# build in subfolder
+mkdir waveform/build
+cd waveform/build
 
-#### Run CMake
-`cmake ../`
+# configure, pointing CMake to your obs-studio build
+cmake .. -DCMAKE_PREFIX_PATH="path/to/obs-studio/build_x64/libobs;path/to/obs-studio/build_x64/deps/w32-pthreads"
 
-#### Build Solution
-Double-click generated .sln file in build directory. When VisualStudio loads, go to "Build -> Build Solution" or `Ctrl-Shift-B`
+# build
+cmake --build . --config Release
+cmake --install . --config Release
 
-#### Installation
-Copy waveform.dll and waveform.pdb to `C://Program Files/obs-studio/obs-plugins/64bit/`
-
-Copy contents of "data" folder ("locale" folder and "gradient.effect" in waveform source directory) to `C://Program Files/obs-studio/data/obs-plugins/waveform/`
+# install to OBS (run as administrator)
+New-Item -ItemType Directory -Force C:/ProgramData/obs-studio/plugins
+Copy-Item -Recurse -Force ../installer/bin/waveform C:/ProgramData/obs-studio/plugins/
+```
 
 ## Linux
 ### Ubuntu 20.04
