@@ -37,7 +37,7 @@ jobs:
           ref: '32.0.4'
       
       - name: 'OBS Cmake'
-        run: cmake -S ${{github.workspace}}/deps/obs-studio -B ${{github.workspace}}/deps/obs-studio/build -A x64 -G "Visual Studio 18 2026" -DENABLE_FRONTEND=OFF -DENABLE_SCRIPTING=OFF -DENABLE_PLUGINS=OFF -DCMAKE_INSTALL_PREFIX="${{github.workspace}}/deps/obs_install"
+        run: cmake -S ${{github.workspace}}/deps/obs-studio -B ${{github.workspace}}/deps/obs-studio/build -A x64 -G "Visual Studio 18 2026" -DCMAKE_COMPILE_WARNING_AS_ERROR=OFF -DENABLE_FRONTEND=OFF -DENABLE_SCRIPTING=OFF -DENABLE_PLUGINS=OFF -DCMAKE_INSTALL_PREFIX="${{github.workspace}}/deps/obs_install"
       
       - name: 'OBS Build'
         run: |
@@ -51,6 +51,10 @@ jobs:
         run: |
           cmake --build ${{github.workspace}}/build --config Release
           cmake --install ${{github.workspace}}/build --config Release
+      
+      - name: 'Check install layout'
+        run: |
+          foreach ($f in "waveform/waveform.dll", "waveform/data/gradient.effect") { if (!(Test-Path "${{github.workspace}}/installer/bin/$f")) { Write-Error "missing $f"; exit 1 } }
       
       - name: 'Package'
         if: success() && ((github.ref_type == 'tag') || (github.event_name == 'workflow_dispatch')) && github.event_name != 'pull_request'
@@ -186,6 +190,9 @@ jobs:
         run: |
           cmake --build ${{github.workspace}}/build
           cmake --install ${{github.workspace}}/build
+      
+      - name: 'Check install layout'
+        run: ls ${{github.workspace}}/bin/lib*/obs-modules/plugins/waveform.so ${{github.workspace}}/bin/share/obs/obs-modules/plugins/waveform/gradient.effect
       
       - name: 'Package'
         if: success() && ((github.ref_type == 'tag') || (github.event_name == 'workflow_dispatch')) && github.event_name != 'pull_request'
